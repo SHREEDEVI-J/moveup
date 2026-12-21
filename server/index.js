@@ -24,11 +24,12 @@ app.get('/api/overview', (req, res) => {
   res.json({ ...overview(rows, days, service), dataNotes: notes })
 })
 
-if (require.main === module) if (require.main === module) {
-  const PORT = Number(process.env.PORT) || 5000
-  app.listen(PORT, '0.0.0.0', () => {
-    console.log(`MoveUp running on port ${PORT}`)
-  })
+// Serve the Vite production build after the API routes.
+app.use(express.static(path.join(__dirname, '..', 'client', 'dist')))
+
+if (require.main === module) {
+  const port = Number(process.env.PORT) || 5000
+  app.listen(port, '0.0.0.0', () => console.log(`MoveUp running on port ${port}`))
 }
-(5000, () => console.log('MoveUp API running at http://localhost:5000'))
+
 module.exports = app
