@@ -1,0 +1,17 @@
+{
+  "name": "moveup",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "concurrently -k \"node server/index.js\" \"npm --prefix client run dev\"",
+    "test": "node --test server/usage.test.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}
